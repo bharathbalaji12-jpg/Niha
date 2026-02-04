@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Happy Birthday, Niha!</title>
+  <meta name="theme-color" content="#ff2d75" />
+  <meta name="description" content="Mobile-friendly birthday page for Niha with balloons and glow." />
+  <style>
+    /* Reset + base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+      background: #fff6f8;
+      color: #2b2b2b;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      overflow: hidden;
+    }
+
+    /* Layout */
+    .page {
+      position: relative;
+      min-height: 100svh;              /* mobile-safe viewport */
+      display: grid;
+      place-items: center;
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+               max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      overflow: hidden;
+    }
+
+    /* Soft background gradients */
+    .bg {
+      position: absolute; inset: 0;
+      z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(1000px 520px at 50% -10%, #ffe1ec 0%, transparent 60%),
+        radial-gradient(780px 360px at 100% 10%, #ffeef6 0%, transparent 60%),
+        linear-gradient(#fff6f8, #ffeef4 40%, #fff6f8);
+    }
+
+    /* Balloons layer */
+    .balloons {
+      position: absolute; inset: 0;
+      z-index: 1; pointer-events: none; overflow: hidden;
+    }
+    .balloon {
+      --x: 50%;
+      --size: 64px;
+      --dur: 10s;
+      --color: #ff2d75;
+      position: absolute;
+      left: var(--x);
+      bottom: -120px;
+      width: var(--size);
+      height: calc(var(--size) * 1.25);
+      transform: translateX(-50%);
+      border-radius: 50% 50% 45% 45%;
+      background: var(--color);
+      box-shadow:
+        inset -10px -14px 0 rgba(0,0,0,0.06),
+        0 6px 16px rgba(255, 45, 117, 0.25);
+      animation: floatUp var(--dur) linear infinite;
+      opacity: 0.95;
+    }
+    .balloon::after {
+      /* string */
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -26px;
+      transform: translateX(-50%);
+      width: 2px; height: 26px;
+      background: #6667;
+      border-radius: 1px;
+    }
+    .balloon::before {
+      /* highlight */
+      content: "";
+      position: absolute;
+      top: 16%;
+      left: 22%;
+      width: 26%;
+      height: 18%;
+      background: #fff6;
+      border-radius: 50%;
+      filter: blur(1px);
+    }
+    @keyframes floatUp {
+      0%   { transform: translate(-50%, 0) rotate(0deg);    opacity: 0; }
+      6%   { opacity: 1; }
+      55%  { transform: translate(-50%, -55svh) rotate(8deg); }
+      100% { transform: translate(-50%, -112svh) rotate(14deg); opacity: 0; }
+    }
+
+    /* Foreground card */
+    .hero {
+      position: relative; z-index: 3;
+      width: min(880px, 92vw);
+      text-align: center;
+      padding: clamp(16px, 3vw, 28px);
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+      isolation: isolate;
+    }
+
+    .emoji {
+      font-size: clamp(2.2rem, 10vw, 4rem);
+      margin: 6px 12px;
+    }
+
+    .title {
+      margin: 0 0 8px;
+      font-weight: 900;
+      font-size: clamp(2rem, 6.5vw, 4rem);
+      color: #ff2d75;
+      text-shadow: 0 0 12px #ff6da777, 0 2px #fff;
+      line-height: 1.08;
+      animation: glow 2.4s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0%   { text-shadow: 0 0 10px #ff6da766, 0 2px #fff; }
+      50%  { text-shadow: 0 0 22px #ff2d75b0, 0 2px #fff; }
+      100% { text-shadow: 0 0 10px #ff6da766, 0 2px #fff; }
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: #444;
+      font-size: clamp(1rem, 3.6vw, 1.3rem);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: clamp(10px, 3.6vw, 14px) clamp(16px, 5.5vw, 22px);
+      background: #ff2d75; color: #fff;
+      font-weight: 800; text-decoration: none;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(255,45,117,0.3), inset 0 1px #fff9;
+      transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+      user-select: none; touch-action: manipulation;
+    }
+    .btn:hover { background: #e6005c; box-shadow: 0 10px 22px rgba(255,45,117,0.36); }
+    .btn:active { transform: translateY(1px) scale(0.99); }
+
+    .note {
+      margin-top: 12px;
+      color: #666;
+      font-size: clamp(0.85rem, 3.2vw, 0.95rem);
+    }
+
+    /* Reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      .balloon { animation: none; transform: translate(-50%, -20svh); }
+      .title { animation: none; }
+      .btn { transition: none; }
+    }
+
+    /* Landscape small heights */
+    @media (max-height: 520px) and (orientation: landscape) {
+      .emoji { display: none; }
+    }
+
+    /* Dark mode */
+    @media (prefers-color-scheme: dark) {
+      body { background: #1b1216; color: #f4dfe6; }
+      .bg {
+        background:
+          radial-gradient(1000px 520px at 50% -10%, #3b1223 0%, transparent 60%),
+          radial-gradient(780px 360px at 100% 10%, #2a0f1e 0%, transparent 60%),
+          linear-gradient(#1b1216, #2a0f1e 40%, #1b1216);
+      }
+      .hero { background: #22151b; box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
+      .subtitle { color: #e8cfd8; }
+      .note { color: #d8b8c4; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="bg" aria-hidden="true"></div>
+
+    <!-- Balloons -->
+    <div class="balloons" aria-hidden="true">
+      <div class="balloon" style="--x:12%; --size: clamp(46px,10vw,72px); --dur:8.5s; --color:#ff2d75;"></div>
+      <div class="balloon" style="--x:28%; --size: clamp(52px,11vw,80px); --dur:10.5s; --color:#ff8c00;"></div>
+      <div class="balloon" style="--x:48%; --size: clamp(58px,12vw,88px); --dur:9.5s;  --color:#00c3ff;"></div>
+      <div class="balloon" style="--x:68%; --size: clamp(50px,11vw,82px); --dur:11.5s; --color:#8e44ad;"></div>
+      <div class="balloon" style="--x:86%; --size: clamp(46px,10vw,72px); --dur:7.8s;  --color:#2ecc71;"></div>
+    </div>
+
+    <!-- Foreground content -->
+    <main class="hero" role="main" aria-label="Birthday card for Niha">
+      <div class="emoji" aria-hidden="true">🎈🎂✨</div>
+      <h1 class="title">Happy Birthday, Niha!</h1>
+      <p class="subtitle">Wishing you a day filled with laughter, love, and lots of cake! 🍰</p>
+
+      <div class="buttons">
+        <!-- WhatsApp share (pre-filled). After publishing, this will point to your live page -->
+        <a class="btn" id="shareBtn"
+           href="https://wa.me/?text=%F0%9F%8E%89%20Happy%20Birthday%2C%20Niha!%20I%20made%20you%20a%20cute%20balloons%20page%20%E2%9C%A8%20Check%20it%20out%3A%20https%3A%2F%2Fbharathbalaji12-jpg.github.io%2FBirthday%2FNiha%2F"
+           target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+
+        <!-- Back to main page -->
+        <a class="btn" href="https://bharathbalaji12-jpg.github.io/Birthday/" target="_blank" rel="noopener">Open Main Page</a>
+      </div>
+
+      <p class="note">Tip: You can change the name or message by editing this file later.</p>
+    </main>
+  </div>
+</body>
+</html>
